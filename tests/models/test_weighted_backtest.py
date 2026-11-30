@@ -390,7 +390,9 @@ def test_a_group_with_nothing_included_cannot_be_adjusted():
 
 def test_the_adjustment_is_off_unless_the_config_names_it():
     assert WEIGHTS.nonresponse == "none"
-    assert load_backtest_config("backtest_v10").weights.nonresponse == "none"  # type: ignore[union-attr]
+    assert load_backtest_config("backtest_v9").weights is None
+    # backtest_v10 names it (owner, 2026-12-01).
+    assert load_backtest_config("backtest_v10").weights.nonresponse == "by_group"  # type: ignore[union-attr]
 
 
 def test_a_backtest_with_the_adjustment_says_so_and_scales_a_partly_acquired_group():

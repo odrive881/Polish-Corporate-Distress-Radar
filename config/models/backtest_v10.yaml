@@ -8,6 +8,7 @@
 # What differs from v9, and nothing else:
 # - `weights`: the draw spec `construction_sme_v1_draw_v1.yaml` (its SHA-256), both groups;
 # - `champion.weighted: true`;
+# - `weights.nonresponse: by_group` (owner, 2026-12-01, before any run; see below);
 # - `feature_set_version: feature_set_v8`: v7's size class (plan 0020 decision 9, owner
 #   2026-10-20), which only LightGBM and the survival models can read, and v8's Art. 233 tripwire
 #   read from equity, with `retained_earnings_to_assets` null on a negative share capital (plan
@@ -33,7 +34,10 @@
 # weights for it is the owner's decision before the run. The adjustment is built (2026-10-21):
 # `weights.nonresponse: by_group` scales each group (A, and B per status) by its classified
 # drawn weight over its included weight, and the notebook prints the factors it would apply.
-# Unset here, so `none`: 1/π alone.
+# Set here by the owner on 2026-12-01, before any run: on 2026-11-17 the included shares were A
+# 70.9%, B bankrupt 75.4%, B in liquidation 70.0% (5.4% apart), factors 1.388, 1.326 and 1.327.
+# It assumes the drawn companies a group leaves out are like those it includes; it cannot correct
+# for their differing (a company not on RDF may be a non-filer), and the report says so.
 #
 # Loaded by `distress_radar.models.splits.load_backtest_config`. The file name is the version:
 # change a value after seeing results, and it is a new file, never an edit.
@@ -64,6 +68,7 @@ weights:
   random: rejestr_io_v3_random
   distress: rejestr_io_v3_distress
   bootstrap: stratified
+  nonresponse: by_group
 
 
 # Generation 2, the incumbent (decision 7), unchanged from v4; its fit is weighted (plan 0019 step D).
