@@ -12,7 +12,7 @@
 **Order:** after ADR 0013's decision. It does not wait for plan 0013 (Phase 7). A1 is the owner's
 Rejestr.io list (ADR 0014, accepted 2026-10-06), loaded in step 0.
 
-## Status: active (2026-10-18): owner decisions 1–6 accepted as recommended; steps 0 and B–D built, step F's docs written; list v1 imported three times (2026-10-09, 2026-10-13 and 2026-10-16, Progress) and everything downstream rebuilt, up to `backtest_v8`; list v2's distress group imported and parsed once (2026-10-17), its legal sources and labels rebuilt by the night of 2026-10-19 (plan 0018) and label v3 (plan 0022), and the models retrained on them (`backtest_v9`); list v2's random group superseded by list v3's (plan 0019); what list v2 can bring to the champion rule's event floor in § "Events" (2026-10-18), and how the rule reads it decided the same day (option (a): unweighted, a promotion provisional); deferred by the owner (2026-10-20): the script writing every tab of an expanded row and re-searching list v1's unsearched companies; the second import's two importer questions decided (owner, 2026-10-23: items 3 and 4 below); list v3's random group imported and parsed (2026-10-28, Progress), its legal sources fetched and labels rebuilt (label v4, plan 0024, 2026-11-03), features rebuilt on `feature_set_v6` (2026-11-03); list v3's distress group's first delivery imported and parsed, features rebuilt on `feature_set_v8` (2026-11-09, Progress); the `text` job run once over everything imported, and features rebuilt on it (2026-11-09, Progress); list v3 group A's auditor reports imported, read and in the features (2026-11-13, Progress); the 87 companies the script listed found with 0 rows re-searched, imported and parsed, features rebuilt (2026-11-17, Progress; their `text` run waits on API credit); open: group A's 10 not searched, step A's field-by-field comparison and step E on the seed
+## Status: active (2026-10-18): owner decisions 1–6 accepted as recommended; steps 0 and B–D built, step F's docs written; list v1 imported three times (2026-10-09, 2026-10-13 and 2026-10-16, Progress) and everything downstream rebuilt, up to `backtest_v8`; list v2's distress group imported and parsed once (2026-10-17), its legal sources and labels rebuilt by the night of 2026-10-19 (plan 0018) and label v3 (plan 0022), and the models retrained on them (`backtest_v9`); list v2's random group superseded by list v3's (plan 0019); what list v2 can bring to the champion rule's event floor in § "Events" (2026-10-18), and how the rule reads it decided the same day (option (a): unweighted, a promotion provisional); deferred by the owner (2026-10-20): the script writing every tab of an expanded row and re-searching list v1's unsearched companies; the second import's two importer questions decided (owner, 2026-10-23: items 3 and 4 below); list v3's random group imported and parsed (2026-10-28, Progress), its legal sources fetched and labels rebuilt (label v4, plan 0024, 2026-11-03), features rebuilt on `feature_set_v6` (2026-11-03); list v3's distress group's first delivery imported and parsed, features rebuilt on `feature_set_v8` (2026-11-09, Progress); the `text` job run once over everything imported, and features rebuilt on it (2026-11-09, Progress); list v3 group A's auditor reports imported, read and in the features (2026-11-13, Progress); the 87 companies the script listed found with 0 rows re-searched, imported and parsed, features rebuilt (2026-11-17, Progress); their notes read by the `text` job and features rebuilt on them (2026-11-30, Progress); open: group A's 10 not searched, step A's field-by-field comparison and step E on the seed
 
 ### Where this stands (2026-11-17, the 87 re-searched and imported): pick up here
 
@@ -26,20 +26,18 @@ Rejestr.io list (ADR 0014, accepted 2026-10-06), loaded in step 0.
   rows than the page showed. One row refused: 0000725296's 2025 closing statement, period end, preparation and
   submission all 2025-11-07 (the importer requires submission strictly after period end; its 8 earlier
   filings are stored).
-- **In the stores (2026-11-17):** 1,497 entities in `entity_master`, 1,063 in `filing_index`, 1,060 with
+- **In the stores (2026-11-30):** 1,497 entities in `entity_master`, 1,063 in `filing_index`, 1,060 with
   canonical facts (1,443,830 rows). Label set `d4e5f58c…` (`outcome_labels_v4`, frozen 2026-11-10), still
-  without the 4 drawn companies. `feature_store` on `feature_set_v8` (run `01a075c7`; 164,263 rows, 1,497
-  entities; `leakage` passed). `text_signals` still from run `be682d5a`: the `text` run over this import
-  (`77cb05a9`) failed before sending anything, on the API's "credit balance is too low", so the new
-  statements' notes are not read yet.
+  without the 4 drawn companies. `text_signals` from run `473f8f72` (`extractor_v7`, 2026-11-30), every stored
+  statement's notes read. `feature_store` on `feature_set_v8` (run `cebdbb29`; 164,263 rows, 1,497 entities;
+  `leakage` passed).
 - **The event floor (readiness notebook, 2026-11-17):** 569 drawn companies included (504 on 2026-11-09); at
   12 months 106 events in the main run and 83 in `no_regime`, at 24 months 93 and 65: every run reaches the
   champion rule's 50. The groups' included shares now differ by 5.4% (45% on 2026-11-10).
 - **Scoring is paused by design (since 2026-11-02):** the served models were trained on a `feature_set_v6` build
   whose hash no longer matches the store, so scheduled `scoring` refuses. It resumes with the models
   `backtest_v10` trains (plan 0019 step G).
-- **Next, in order:** API credit, then the `text` job again (only this import's pages send requests) and
-  `features`; the nightly (or the legal steps by hand) freezes a label set holding the 4 drawn companies not
+- **Next, in order:** the nightly (or the legal steps by hand) freezes a label set holding the 4 drawn companies not
   yet in it; the script's search of group A's 10, 0000286847's statements, the 12 stopped companies and the
   drawn companies still held back with only one tab listed (item 1 below); the owner's `weights.nonresponse`
   decision; then `backtest_v10`'s pins (plan 0019).
@@ -337,6 +335,15 @@ the next list representative.
     passed.
   - **`text` (run `77cb05a9`): failed before sending a request**, the Batches API refusing with "Your credit
     balance is too low". Nothing written; to run again once credit is added, then `features`.
+  - **`text` again, once credit was added (2026-11-30).** Run `070d4ea5` sent 1,617 requests (8,927 replayed;
+    6,318 statements, 11,281 signal rows; 2 answers discarded, `G2:evidence_not_on_page`), then failed the
+    blocking `evidence_masked` check: 11 evidence rows over 5 spans in going-concern passages of the 87, which the
+    masker read as person names. Reviewed in context by the owner the same day: company names and legal forms,
+    cleared in `masking_exceptions_v2` (`9022268`). Run `473f8f72` passed it with 0 requests sent, all 10,544
+    replayed, and the same 11,281 rows.
+  - **Features again (run `cebdbb29`, `feature_set_v8`):** 164,263 rows, 1,497 entities, 64 features; `leakage`,
+    `feature_coverage` and every statement check passed; `legal_events_quarantine` warns, as since plan 0024.
+    Labels and population are unchanged, so the readiness counts above stand.
   - **Readiness:** included per group A 422 of 593 (423 on 2026-11-09), B in liquidation 49 of 70 (18), B
     bankrupt 98 of 130 (63); 569 included, the groups' shares differ by 5.4%. Events at 12 months 106 main, 83
     `no_regime`; at 24 months 93 and 65. Still not ready: 4 drawn companies not in the latest label set.
